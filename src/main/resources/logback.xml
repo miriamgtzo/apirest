@@ -1,0 +1,49 @@
+<!-- Configuración principal de Logback para el sistema de logging -->
+<configuration>
+
+  <!-- Appender que muestra los logs en la consola durante el desarrollo -->
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- Appender que guarda los logs técnicos en archivo con rotación diaria -->
+  <!-- Retiene los archivos por 30 días -->
+  <appender name="FILE_TECH" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>logs/technical.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>logs/technical-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>30</maxHistory>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- Appender que guarda los logs de auditoría en archivo con rotación diaria -->
+  <!-- Retiene los archivos por 90 días por requerimientos de seguridad -->
+  <appender name="FILE_AUDIT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>logs/audit.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>logs/audit-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>90</maxHistory>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- Logger específico para auditoría, escribe solo en FILE_AUDIT -->
+  <!-- additivity="false" evita que se dupliquen en los logs técnicos -->
+  <logger name="AUDIT" level="INFO" additivity="false">
+    <appender-ref ref="FILE_AUDIT"/>
+  </logger>
+
+  <!-- Configuración raíz: todos los logs van a consola y archivo técnico -->
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="FILE_TECH"/>
+  </root>
+
+</configuration>
