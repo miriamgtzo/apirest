@@ -17,9 +17,9 @@ import org.springframework.context.annotation.Configuration
             description = "API REST básica con Spring y Kotlin implementando OAuth con JWT.",
             contact =
                 Contact(
-                    name = "Mauricio Miranda, Miriam Gutierrez",
-                    url = "https://github.com/mau-m, https://github.com/miriamgtzo",
-                    email = "mirandabmau@gmail.com, miriamgtzofc@gmailcom",
+                    name = "Miriam Gutierrez",
+                    url = "https://github.com/miriamgtzo",
+                    email = "miriamgtzofc@gmailcom",
                 ),
         ),
     security = [SecurityRequirement(name = "bearerAuth")],
